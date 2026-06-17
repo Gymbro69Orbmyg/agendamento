@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover"/>
+<title>Mimikyu Tarot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo-area" onclick="goHome()">
+      <img src="assets/logo/logo.png" alt="Logo" class="logo-img"
+        onerror="this.style.display='none';document.getElementById('logoPH').style.display='flex'">
+      <div id="logoPH" class="logo-placeholder" style="display:none">M</div>
+      <span class="logo-name">MIMIKYU <span>TAROT</span></span>
+    </div>
+  </div>
+</header>
+
+<!-- HOME -->
+<div id="page-home" class="page active">
+  <div class="hero">
+    <div class="hero-badge">Tarot Online</div>
+    <h1>Respostas que<br><span>você precisa</span></h1>
+    <p>Consultas de tarot direto pelo seu contato preferido.</p>
+    <button class="btn btn-primary" onclick="startFlow()">Agendar agora</button>
+  </div>
+
+  <div class="section-label" style="margin-top:8px">Serviços</div>
+  <div class="home-services-grid" id="homeServicesGrid"></div>
+
+  <div class="divider"></div>
+  <div class="section-label">Dúvidas</div>
+  <div class="faq-list" id="faqList"></div>
+  <div class="divider"></div>
+
+  <div class="footer">
+    <div class="footer-title">Fale comigo</div>
+    <div class="footer-links" id="footerLinks"></div>
+    <div class="footer-notice">As consultas são entregues pelo meio de contato que você escolher.</div>
+  </div>
+</div>
+
+<!-- AGENDAMENTO -->
+<div id="page-schedule" class="page">
+  <div class="progress-wrap">
+    <div class="progress-meta">
+      <span class="step-label">Etapa <strong id="stepNum">1</strong> de <strong>4</strong></span>
+      <button class="back-btn" onclick="prevStep()">&#8592; Voltar</button>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill" style="width:25%"></div>
+    </div>
+  </div>
+
+  <div id="step1" class="step-content">
+    <div class="step-title">Qual serviço?</div>
+    <div class="step-sub">Pode escolher mais de um</div>
+    <div class="services-pick-grid" id="servicesPickGrid"></div>
+    <div id="err1" class="error-msg"></div>
+  </div>
+
+  <div id="step2" class="step-content" style="display:none">
+    <div class="step-title">Qual dia?</div>
+    <div class="step-sub">Escolha uma data disponível</div>
+    <div class="calendar-header">
+      <button class="cal-nav" onclick="prevMonth()">&#8249;</button>
+      <div class="cal-month" id="calMonth"></div>
+      <button class="cal-nav" onclick="nextMonth()">&#8250;</button>
+    </div>
+    <div class="calendar-grid" id="calGrid"></div>
+    <div id="err2" class="error-msg"></div>
+  </div>
+
+  <div id="step3" class="step-content" style="display:none">
+    <div class="step-title">Que horas?</div>
+    <div class="step-sub">Para <span id="selectedDateLabel" style="color:var(--red)"></span></div>
+    <div class="time-grid" id="timeGrid"></div>
+    <div id="err3" class="error-msg"></div>
+  </div>
+
+  <!-- ETAPA 4 — CORRIGIDA: só 1 campo de nome + 1 campo de contato -->
+  <div id="step4" class="step-content" style="display:none">
+    <div class="step-title">Seus dados</div>
+    <div class="step-sub">Nome e como envio sua leitura</div>
+
+    <div class="field">
+      <label>Nome</label>
+      <input type="text" id="inputName" placeholder="Como devo te chamar?" autocomplete="name" maxlength="80"/>
+    </div>
+
+    <div class="contact-section-label">Meio de contato</div>
+    <div class="contact-type-row" id="contactTypeRow">
+      <div class="contact-type-btn" data-type="whatsapp">
+        <span class="icon">📱</span><span>WhatsApp</span>
+      </div>
+      <div class="contact-type-btn" data-type="instagram">
+        <span class="icon">📸</span><span>Instagram</span>
+      </div>
+      <div class="contact-type-btn" data-type="tiktok">
+        <span class="icon">🎵</span><span>TikTok</span>
+      </div>
+    </div>
+
+    <div class="field">
+      <label id="contactInputLabel">Seu contato</label>
+      <input type="text" id="inputContact" placeholder="Escolha um meio de contato acima" maxlength="60"/>
+    </div>
+
+    <div id="err4" class="error-msg"></div>
+  </div>
+
+  <div class="bottom-cta">
+    <div class="bottom-cta-inner">
+      <button class="btn btn-primary" onclick="nextStep()">Continuar &#8594;</button>
+    </div>
+  </div>
+</div>
+
+<!-- RESUMO -->
+<div id="page-summary" class="page">
+  <div class="summary-wrap">
+    <div class="step-title" style="margin-bottom:4px">Confirmar pedido</div>
+    <div class="step-sub" style="margin-bottom:24px">Revise antes de finalizar</div>
+    <div class="summary-card">
+      <div class="summary-row"><span class="summary-key">Serviço</span><span class="summary-val" id="sumService"></span></div>
+      <div class="summary-row"><span class="summary-key">Data</span><span class="summary-val" id="sumDate"></span></div>
+      <div class="summary-row"><span class="summary-key">Horário</span><span class="summary-val" id="sumTime"></span></div>
+      <div class="summary-row"><span class="summary-key">Nome</span><span class="summary-val" id="sumName"></span></div>
+      <div class="summary-row"><span class="summary-key">Contato</span><span class="summary-val" id="sumContact"></span></div>
+      <div class="summary-row"><span class="summary-key">Total</span><span class="summary-val price" id="sumPrice"></span></div>
+    </div>
+    <div class="security-note">🔒 Seu contato é usado apenas para enviar sua leitura. Nunca é exibido publicamente.</div>
+  </div>
+  <div class="bottom-cta">
+    <div class="bottom-cta-inner">
+      <button class="btn btn-secondary" onclick="goToSchedule()" style="flex:1">Editar</button>
+      <button class="btn btn-primary" id="confirmBtn" onclick="finalizar()" style="flex:2">Confirmar &#10003;</button>
+    </div>
+  </div>
+</div>
+
+<!-- CONFIRMADO -->
+<div id="page-done" class="page">
+  <div class="confirm-page">
+    <div class="confirm-icon">&#10003;</div>
+    <div class="confirm-title">Agendado!</div>
+    <div class="confirm-sub">Seu pedido foi registrado.<br>Você não precisa fazer mais nada — entrarei em contato no horário agendado.</div>
+    <div class="confirm-box">
+      <p><strong>O que acontece agora?</strong></p>
+      <p>Você receberá a leitura pelo contato informado no horário combinado.</p>
+      <p>Para cancelar ou reagendar, me chame antes do horário marcado.</p>
+    </div>
+    <div class="confirm-actions">
+      <button class="btn btn-secondary" onclick="goHome()">Voltar ao início</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL DE SERVIÇO -->
+<div id="serviceModal" class="modal-backdrop">
+  <div class="modal-sheet">
+    <div class="modal-img-wrap">
+      <img id="modalImg" src="" alt="" class="modal-img">
+      <div id="modalImgIcon" class="modal-img-icon"></div>
+      <button class="modal-close" onclick="closeModal()">&#215;</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-name" id="modalName"></div>
+      <div class="modal-price" id="modalPrice"></div>
+      <div class="modal-desc" id="modalDesc"></div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="modalBtn">Agendar este serviço</button>
+        <button class="modal-add-more" id="modalAddMore" style="display:none">+ Adicionar outro serviço?</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Firebase (banco de dados na nuvem) — carregado só se configurado em firebase.js -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+<script src="config.js"></script>
+<script src="firebase.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,246 @@
+/* ════════════════════════════════════════════════════════
+   MIMIKYU TAROT — ESTILO
+   Visual leve, inspirado em Linktree: fundo escuro suave
+   (não preto puro), tipografia arredondada, cantos suaves.
+   ════════════════════════════════════════════════════════ */
+
+:root{
+  --red:#E8001D;
+  --red-dark:#B5001A;
+  --bg:#15131A;          /* fundo escuro suave, não preto puro */
+  --bg-2:#1C1A22;
+  --surface:#211F29;
+  --surface-2:#2A2733;
+  --border:#34303F;
+  --border-2:#454152;
+  --text:#F1EFF5;
+  --text-dim:#9A95A8;
+  --white:#FFFFFF;
+  --radius:16px;
+  --radius-sm:10px;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:linear-gradient(160deg,#1A1820 0%,#15131A 55%,#1B1420 100%);
+  background-attachment:fixed;
+  color:var(--text);
+  font-family:'Quicksand','Inter',sans-serif;
+  font-size:15px;
+  line-height:1.55;
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+.page{display:none}
+.page.active{display:block}
+
+/* HEADER */
+header{background:rgba(21,19,26,0.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:0 16px;position:sticky;top:0;z-index:200}
+.header-inner{max-width:480px;margin:0 auto;height:56px;display:flex;align-items:center}
+.logo-area{display:flex;align-items:center;gap:10px;cursor:pointer;text-decoration:none}
+.logo-img{height:34px;width:auto;object-fit:contain;border-radius:8px}
+.logo-placeholder{width:34px;height:34px;background:var(--red);border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Quicksand',sans-serif;font-weight:700;font-size:18px;color:white;flex-shrink:0}
+.logo-name{font-family:'Quicksand',sans-serif;font-weight:700;font-size:17px;color:var(--white);letter-spacing:.03em}
+.logo-name span{color:var(--red)}
+
+/* BOTÕES */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-family:'Quicksand',sans-serif;font-size:14px;font-weight:600;border:none;border-radius:999px;cursor:pointer;text-decoration:none;transition:background .15s,opacity .15s,transform .1s;-webkit-tap-highlight-color:transparent;user-select:none}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--red);color:white;padding:15px 24px;width:100%;font-size:15px;box-shadow:0 4px 14px rgba(232,0,29,.25)}
+.btn-primary:hover{background:var(--red-dark)}
+.btn-secondary{background:var(--surface-2);color:var(--text);padding:14px 20px;border:1px solid var(--border);border-radius:999px}
+.btn-secondary:hover{border-color:var(--border-2)}
+.btn-ghost{background:transparent;color:var(--text-dim);padding:12px 18px;border:1px solid var(--border);border-radius:999px}
+.btn-ghost:hover{color:var(--text);border-color:var(--border-2)}
+
+/* HERO */
+.hero{padding:44px 16px 30px;text-align:center;max-width:480px;margin:0 auto}
+.hero-badge{display:inline-block;background:rgba(232,0,29,.15);color:var(--red);border:1px solid rgba(232,0,29,.3);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 14px;border-radius:999px;margin-bottom:20px}
+.hero h1{font-family:'Quicksand',sans-serif;font-size:34px;font-weight:700;line-height:1.18;color:var(--white);margin-bottom:12px;letter-spacing:0}
+.hero h1 span{color:var(--red)}
+.hero p{color:var(--text-dim);font-size:14px;margin-bottom:28px;max-width:300px;margin-left:auto;margin-right:auto}
+.hero .btn-primary{max-width:260px;margin:0 auto}
+
+/* SECTION LABEL */
+.section-label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--red);padding:0 16px;margin-bottom:14px;max-width:480px;margin-left:auto;margin-right:auto}
+
+/* SERVIÇOS HOME — GRID QUADRADO */
+.home-services-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:0 16px 32px;max-width:480px;margin:0 auto}
+.home-svc-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;cursor:pointer;transition:border-color .15s,transform .1s;-webkit-tap-highlight-color:transparent}
+.home-svc-card:hover{border-color:var(--border-2)}
+.home-svc-card:active{transform:scale(.97)}
+.home-svc-card.highlighted{border-color:var(--red)}
+.home-svc-img-wrap{position:relative;aspect-ratio:1;background:var(--surface-2);overflow:hidden}
+.home-svc-img{width:100%;height:100%;object-fit:cover;display:block}
+.home-svc-icon-ph{width:100%;height:100%;display:none;align-items:center;justify-content:center;font-size:46px}
+.home-badge{position:absolute;top:8px;left:8px}
+.badge-popular{display:inline-block;background:var(--red);color:white;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:999px}
+.home-svc-body{padding:12px}
+.home-svc-name{font-family:'Quicksand',sans-serif;font-size:16px;font-weight:700;color:var(--white);margin-bottom:2px}
+.home-svc-desc{font-size:11px;color:var(--text-dim);line-height:1.4;margin-bottom:8px}
+.home-svc-price{font-family:'Quicksand',sans-serif;font-size:17px;font-weight:700;color:var(--red)}
+
+/* MODAL DE SERVIÇO */
+.modal-backdrop{display:none;position:fixed;inset:0;background:rgba(10,9,13,.78);z-index:300;align-items:flex-end;justify-content:center}
+.modal-backdrop.open{display:flex}
+.modal-sheet{background:var(--surface);border-radius:22px 22px 0 0;width:100%;max-width:480px;max-height:88vh;overflow-y:auto;overscroll-behavior:contain}
+.modal-img-wrap{position:relative;aspect-ratio:16/9;background:var(--surface-2);overflow:hidden}
+.modal-img{width:100%;height:100%;object-fit:cover;display:block}
+.modal-img-icon{width:100%;height:100%;display:none;align-items:center;justify-content:center;font-size:62px}
+.modal-close{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.55);border:none;color:white;width:34px;height:34px;border-radius:50%;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1}
+.modal-body{padding:22px 18px 26px}
+.modal-name{font-family:'Quicksand',sans-serif;font-size:24px;font-weight:700;color:var(--white);margin-bottom:6px}
+.modal-desc{font-size:14px;color:var(--text-dim);line-height:1.6;margin-bottom:22px}
+.modal-price{font-family:'Quicksand',sans-serif;font-size:26px;font-weight:700;color:var(--red);margin-bottom:18px}
+.modal-actions{display:flex;flex-direction:column;gap:10px}
+.modal-add-more{text-align:center;font-size:13px;color:var(--text-dim);text-decoration:underline;cursor:pointer;padding:6px;background:none;border:none;font-family:'Quicksand',sans-serif}
+.modal-add-more:hover{color:var(--text)}
+
+/* FAQ */
+.faq-list{display:flex;flex-direction:column;gap:8px;padding:0 16px 32px;max-width:480px;margin:0 auto}
+.faq-item{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);overflow:hidden}
+.faq-q{padding:15px 16px;font-weight:600;font-size:14px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;-webkit-tap-highlight-color:transparent;user-select:none}
+.faq-q::after{content:'+';color:var(--red);font-size:18px;font-weight:400}
+.faq-item.open .faq-q::after{content:'−'}
+.faq-a{display:none;padding:0 16px 15px;font-size:13px;color:var(--text-dim);line-height:1.6}
+.faq-item.open .faq-a{display:block}
+
+/* FOOTER */
+.footer{background:var(--surface);border-top:1px solid var(--border);padding:26px 16px;text-align:center}
+.footer-title{font-family:'Quicksand',sans-serif;font-weight:700;font-size:16px;color:var(--white);margin-bottom:14px}
+.footer-links{display:flex;justify-content:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.footer-link{display:flex;align-items:center;gap:8px;color:var(--text-dim);font-size:13px;font-weight:600;text-decoration:none;padding:10px 16px;background:var(--surface-2);border-radius:999px;border:1px solid var(--border);transition:border-color .15s,color .15s}
+.footer-link:hover{border-color:var(--border-2);color:var(--white)}
+.footer-icon{font-size:16px;line-height:1}
+.footer-notice{font-size:11px;color:var(--text-dim);max-width:320px;margin:0 auto}
+
+/* DIVIDER */
+.divider{height:1px;background:var(--border);margin:8px 16px 24px;max-width:448px;margin-left:auto;margin-right:auto}
+
+/* PROGRESSO */
+.progress-wrap{background:rgba(21,19,26,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:12px 16px;position:sticky;top:56px;z-index:190}
+.progress-meta{max-width:480px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.step-label{font-size:12px;color:var(--text-dim)}
+.step-label strong{color:var(--white)}
+.back-btn{background:none;border:none;color:var(--text-dim);font-size:13px;cursor:pointer;display:flex;align-items:center;gap:4px;padding:4px;font-family:'Quicksand',sans-serif}
+.back-btn:hover{color:var(--white)}
+.progress-track{max-width:480px;margin:0 auto;height:4px;background:var(--border);border-radius:999px;overflow:hidden}
+.progress-fill{height:100%;background:var(--red);border-radius:999px;transition:width .3s ease}
+
+/* STEP CONTENT */
+.step-content{max-width:480px;margin:0 auto;padding:24px 16px 120px}
+.step-title{font-family:'Quicksand',sans-serif;font-size:24px;font-weight:700;color:var(--white);margin-bottom:4px}
+.step-sub{font-size:13px;color:var(--text-dim);margin-bottom:24px}
+
+/* STEP 1 — PICK SERVICES */
+.services-pick-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.pick-svc-card{background:var(--surface);border:2px solid var(--border);border-radius:var(--radius);overflow:hidden;cursor:pointer;transition:border-color .15s,transform .1s;-webkit-tap-highlight-color:transparent;position:relative}
+.pick-svc-card:active{transform:scale(.97)}
+.pick-svc-card:hover{border-color:var(--border-2)}
+.pick-svc-card.highlighted{border-color:rgba(232,0,29,.4)}
+.pick-svc-card.selected{border-color:var(--red);background:rgba(232,0,29,.08)}
+.pick-svc-img-wrap{aspect-ratio:1;background:var(--surface-2);overflow:hidden;position:relative}
+.pick-svc-img{width:100%;height:100%;object-fit:cover;display:block}
+.pick-svc-icon{width:100%;height:100%;display:none;align-items:center;justify-content:center;font-size:34px}
+.pick-svc-info{padding:10px 10px 8px}
+.pick-svc-name{font-family:'Quicksand',sans-serif;font-size:15px;font-weight:700;color:var(--white);margin-bottom:2px}
+.pick-svc-desc{font-size:11px;color:var(--text-dim);line-height:1.4;margin-bottom:6px}
+.pick-svc-price{font-family:'Quicksand',sans-serif;font-size:16px;font-weight:700;color:var(--red);margin-bottom:4px}
+.pick-svc-check{position:absolute;top:8px;right:8px;width:22px;height:22px;border-radius:50%;background:var(--red);color:white;font-size:12px;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .15s}
+.pick-svc-card.selected .pick-svc-check{opacity:1}
+
+/* STEP 2 — CALENDÁRIO */
+.calendar-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.cal-month{font-family:'Quicksand',sans-serif;font-size:18px;font-weight:700;color:var(--white)}
+.cal-nav{background:var(--surface-2);border:1px solid var(--border);border-radius:999px;width:34px;height:34px;cursor:pointer;color:var(--text);font-size:16px;display:flex;align-items:center;justify-content:center;transition:border-color .15s}
+.cal-nav:hover{border-color:var(--border-2)}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal-weekday{text-align:center;font-size:10px;color:var(--text-dim);padding:6px 0;font-weight:700;text-transform:uppercase}
+.cal-day{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;border-radius:999px;cursor:pointer;background:var(--surface);border:1px solid var(--border);color:var(--text);transition:border-color .12s;-webkit-tap-highlight-color:transparent}
+.cal-day:hover:not(.disabled):not(.empty){border-color:var(--border-2)}
+.cal-day.selected{background:var(--red);border-color:var(--red);color:white;font-weight:700}
+.cal-day.today{border-color:var(--text-dim)}
+.cal-day.disabled{color:var(--border);cursor:default;background:transparent;border-color:transparent}
+.cal-day.empty{cursor:default;background:transparent;border-color:transparent}
+
+/* STEP 3 — HORÁRIOS */
+.time-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.time-slot{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:13px 8px;text-align:center;cursor:pointer;font-size:15px;font-weight:700;font-family:'Quicksand',sans-serif;color:var(--text);transition:border-color .12s;-webkit-tap-highlight-color:transparent}
+.time-slot:hover:not(.taken){border-color:var(--border-2)}
+.time-slot.selected{background:var(--red);border-color:var(--red);color:white}
+.time-slot.taken{color:var(--border);cursor:not-allowed;text-decoration:line-through;background:transparent}
+
+/* STEP 4 — NOME + CONTATO (1 campo de nome + 1 campo unificado de contato) */
+.field{margin-bottom:20px}
+.field label{display:block;font-size:11px;font-weight:700;color:var(--text-dim);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+.field input{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px;font-size:15px;color:var(--text);font-family:'Quicksand',sans-serif;outline:none;transition:border-color .12s;-webkit-appearance:none}
+.field input:focus{border-color:var(--border-2)}
+.field input::placeholder{color:var(--text-dim)}
+
+.contact-section-label{font-size:11px;font-weight:700;color:var(--text-dim);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
+.contact-type-row{display:flex;gap:8px;margin-bottom:14px}
+.contact-type-btn{flex:1;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 6px;text-align:center;cursor:pointer;font-family:'Quicksand',sans-serif;font-weight:700;font-size:12px;color:var(--text-dim);transition:border-color .12s,color .12s;-webkit-tap-highlight-color:transparent;display:flex;flex-direction:column;align-items:center;gap:4px}
+.contact-type-btn .icon{font-size:18px}
+.contact-type-btn:hover{border-color:var(--border-2)}
+.contact-type-btn.selected{border-color:var(--red);background:rgba(232,0,29,.08);color:var(--white)}
+
+/* ERRO */
+.error-msg{color:var(--red);font-size:12px;margin-top:10px;display:none}
+.error-msg.show{display:block}
+
+/* BOTÃO FIXO */
+.bottom-cta{position:fixed;bottom:0;left:0;right:0;background:linear-gradient(to top,var(--bg) 65%,transparent);padding:16px 16px 22px;z-index:180}
+.bottom-cta-inner{max-width:480px;margin:0 auto;display:flex;gap:10px}
+
+/* RESUMO */
+.summary-wrap{max-width:480px;margin:0 auto;padding:24px 16px 120px}
+.summary-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:16px}
+.summary-row{display:flex;align-items:flex-start;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--border)}
+.summary-row:last-child{border-bottom:none}
+.summary-key{font-size:12px;color:var(--text-dim);font-weight:600;flex-shrink:0;width:80px}
+.summary-val{font-size:14px;color:var(--white);font-weight:600;text-align:right}
+.summary-val.price{color:var(--red);font-family:'Quicksand',sans-serif;font-size:21px}
+.security-note{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 14px;font-size:12px;color:var(--text-dim);display:flex;gap:8px;align-items:flex-start}
+
+/* CONFIRMAÇÃO */
+.confirm-page{padding:48px 16px 40px;max-width:480px;margin:0 auto;text-align:center}
+.confirm-icon{width:64px;height:64px;background:var(--red);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 20px}
+.confirm-title{font-family:'Quicksand',sans-serif;font-size:30px;font-weight:700;color:var(--white);margin-bottom:8px}
+.confirm-sub{font-size:14px;color:var(--text-dim);margin-bottom:32px;line-height:1.6}
+.confirm-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px 16px;text-align:left;margin-bottom:24px}
+.confirm-box p{font-size:13px;color:var(--text-dim);margin-bottom:6px;line-height:1.5}
+.confirm-box p:last-child{margin-bottom:0}
+.confirm-box p strong{color:var(--text)}
+.confirm-actions{display:flex;flex-direction:column;gap:10px}
+
+/* ════════ TELA DE ADMIN ════════ */
+.admin-login{max-width:340px;margin:80px auto;padding:0 16px;text-align:center}
+.admin-login h1{font-family:'Quicksand',sans-serif;font-size:24px;margin-bottom:18px;color:var(--white)}
+.admin-wrap{max-width:680px;margin:0 auto;padding:24px 16px 60px}
+.admin-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:10px}
+.admin-header h1{font-family:'Quicksand',sans-serif;font-size:24px;color:var(--white)}
+.admin-stats{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap}
+.admin-stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 16px;flex:1;min-width:100px}
+.admin-stat .num{font-family:'Quicksand',sans-serif;font-size:24px;font-weight:700;color:var(--white)}
+.admin-stat .label{font-size:11px;color:var(--text-dim)}
+.admin-filter{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.admin-filter button{background:var(--surface);border:1px solid var(--border);color:var(--text-dim);padding:8px 14px;border-radius:999px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Quicksand',sans-serif}
+.admin-filter button.active{background:var(--red);color:white;border-color:var(--red)}
+.admin-list{display:flex;flex-direction:column;gap:10px}
+.admin-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px}
+.admin-card.cancelado{opacity:.55}
+.admin-card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;gap:10px}
+.admin-card-name{font-family:'Quicksand',sans-serif;font-weight:700;font-size:17px;color:var(--white)}
+.admin-card-when{font-size:13px;color:var(--red);font-weight:700}
+.admin-card-row{font-size:13px;color:var(--text-dim);margin-bottom:4px}
+.admin-card-row strong{color:var(--text)}
+.admin-badge{font-size:10px;font-weight:700;text-transform:uppercase;padding:3px 9px;border-radius:999px;letter-spacing:.05em}
+.admin-badge.agendado{background:rgba(46,204,113,.15);color:#2ecc71}
+.admin-badge.cancelado{background:rgba(232,0,29,.15);color:var(--red)}
+.admin-badge.concluido{background:rgba(154,149,168,.15);color:var(--text-dim)}
+.admin-card-actions{display:flex;gap:8px;margin-top:12px}
+.admin-card-actions button{flex:1;font-size:12px;padding:9px;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);cursor:pointer;font-weight:700;font-family:'Quicksand',sans-serif}
+.admin-card-actions button:hover{border-color:var(--border-2)}
+.admin-card-actions button.danger{color:var(--red)}
+.admin-empty{text-align:center;padding:60px 20px;color:var(--text-dim);font-size:14px}
